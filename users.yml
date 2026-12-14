@@ -1,0 +1,17 @@
+---
+users:
+  - name: jaime
+    email: jaime@example.com
+    shell: /bin/bash
+
+  - name: sansa
+    email: sansa@example.com
+    shell: /bin/bash
+
+  - name: robert
+    email: robert@example.com
+    shell: /bin/bash
+
+  - name: tyrion
+    email: tyrion@example.com
+    shell: /bin/bash

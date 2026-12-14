@@ -1,0 +1,32 @@
+---
+- name: Create developer accounts and Git configs
+  hosts: webservers
+  become: true
+
+  vars_files:
+    - users.yml
+
+  tasks:
+    - name: Install Git
+      ansible.builtin.apt:
+        name: git
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Create developer users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        shell: "{{ item.shell }}"
+        create_home: true
+        state: present
+      loop: "{{ users }}"
+
+    - name: Configure Git for developers
+      ansible.builtin.template:
+        src: templates/gitconfig.j2
+        dest: "/home/{{ item.name }}/.gitconfig"
+        owner: "{{ item.name }}"
+        group: "{{ item.name }}"
+        mode: '0644'
+      loop: "{{ users }}"
